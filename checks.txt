@@ -1,0 +1,17 @@
+SPANWORK  /  GLB inspection
+Original procedural model and local inspector: OpenAI Codex
+Scope: files read back from the private pack; no engine-specific or hardware certification.
+
+25 individual models + 1 assembled scene. All binary glTF 2.0, no external buffers or images.
+Khronos glTF Validator 2.0.0-dev.3.10: 26 files, 0 errors, 0 warnings, 0 infos, 0 hints.
+Mesh attributes and indices in individual models match all 25 scene meshes.
+57 named instances. 15,644 triangles before instancing; 26,136 after instancing.
+9 animation channels. Crossing: 0 to 12 s; time samples inspected at 120 Hz, endpoints included.
+
+PASS  1,441 samples: paired leaves remain symmetric.
+PASS  Moving leaves: both road arms down, both red signals on.
+PASS  Green signal: leaves level and corresponding road arm raised.
+PASS  Tug travels monotonically from one end to the other.
+PASS  At 446 samples with overlapping Z bounds, the gap between tug and leaf
+      X bounding boxes is at least 1.282 scene units (conservative).
+Checks concern the animation only, not a physics system or a real bridge.
